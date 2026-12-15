@@ -1,87 +1,308 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sheet Table</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      max-width: 960px; margin: 2rem auto; padding: 0 1rem;
-      background: #f9fafb; color: #111;
-    }
-    h1 { font-size: 1.4rem; }
-    .meta { font-size: .8rem; color: #666; margin-bottom: 1rem; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; background: #fff;
-      border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #e5e7eb; }
-    th { background: #1f2937; color: #fff; font-size: .85rem; text-transform: uppercase; }
-    tr:hover td { background: #f3f4f6; }
-    .error { color: #dc2626; }
-  </style>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Prueba de embebido de herramientas</title>
+<style>
+  :root { --bg:#0b1422; --panel:#111c2e; --line:rgba(150,180,220,.2); --text:#e6edf7; --muted:#93a3bb; --akp:#4de3f0; --accent:#3d9bf0; --ok:#4cd78a; --bad:#ff8a8a; --warn:#f0b323; }
+  @media (prefers-color-scheme: light) { :root { --bg:#eef3f9; --panel:#ffffff; --line:rgba(30,60,100,.2); --text:#132033; --muted:#5a6b82; --akp:#0b8fa3; --accent:#2a7fd4; --ok:#1a8f50; --bad:#c23a3a; --warn:#a06a00; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; color:var(--text); background:var(--bg); }
+  main { max-width:1200px; margin:0 auto; padding:18px 16px 40px; }
+  h1 { margin:0 0 4px; font-size:1.35rem; }
+  h2 { margin:0 0 8px; font-size:1rem; }
+  p { margin:0 0 8px; }
+  .muted { color:var(--muted); }
+  button, input { font:inherit; color:var(--text); }
+  button { cursor:pointer; background:transparent; border:1px solid var(--line); border-radius:999px; padding:6px 14px; }
+  button:hover { border-color:var(--akp); }
+  button:disabled { opacity:.45; cursor:default; }
+  button.primary { background:var(--accent); color:#06101d; border-color:transparent; font-weight:700; }
+  :focus-visible { outline:2px solid var(--akp); outline-offset:2px; }
+  input[type=url] { width:100%; padding:7px 12px; background:var(--bg); border:1px solid var(--line); border-radius:10px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px; }
+  .origin { margin:10px 0 14px; padding:10px 14px; border:1px solid var(--line); border-radius:12px; font-size:.9rem; }
+  .origin.warn { border-color:var(--warn); }
+  .origin code { color:var(--akp); }
+  .layout { display:grid; grid-template-columns:minmax(260px, 340px) minmax(0, 1fr); gap:14px; align-items:start; }
+  @media (max-width: 860px) { .layout { grid-template-columns:1fr; } }
+  .list { display:grid; gap:6px; margin:0; padding:0; list-style:none; }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 8px; align-items:center; padding:8px 10px; border:1px solid var(--line); border-radius:12px; }
+  .row[aria-current=true] { border-color:var(--akp); background:rgba(77,227,240,.07); }
+  .row b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row small { grid-column:1; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .go { grid-column:2; grid-row:1 / span 2; padding:4px 12px; font-size:.85rem; }
+  .chip { display:inline-block; padding:1px 9px; border:1px solid var(--line); border-radius:999px; font-size:.76rem; font-weight:700; white-space:nowrap; color:var(--muted); }
+  .chip.ok { color:var(--ok); border-color:var(--ok); }
+  .chip.bad { color:var(--bad); border-color:var(--bad); }
+  .chip.warn { color:var(--warn); border-color:var(--warn); }
+  .stagehead { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; }
+  .stagehead h2 { margin:0 auto 0 0; }
+  .frame { position:relative; height:min(62vh, 560px); min-height:320px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  .frame iframe { width:100%; height:100%; border:0; display:block; }
+  .frame .empty { position:absolute; inset:0; display:grid; place-items:center; padding:20px; text-align:center; color:#445; background:var(--panel); color:var(--muted); }
+  .state { margin:8px 0; min-height:1.5em; color:var(--muted); }
+  .verdict { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 0; }
+  .verdict button[data-v=ok] { border-color:var(--ok); color:var(--ok); }
+  .verdict button[data-v=bad] { border-color:var(--bad); color:var(--bad); }
+  .verdict button[data-v=warn] { border-color:var(--warn); color:var(--warn); }
+  .verdict button[aria-pressed=true] { color:#06101d; font-weight:700; }
+  .verdict button[data-v=ok][aria-pressed=true] { background:var(--ok); }
+  .verdict button[data-v=bad][aria-pressed=true] { background:var(--bad); }
+  .verdict button[data-v=warn][aria-pressed=true] { background:var(--warn); }
+  details { margin-top:14px; }
+  summary { cursor:pointer; font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; margin:8px 0; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; overflow-wrap:anywhere; }
+  .tablewrap { overflow-x:auto; }
+  th { color:var(--muted); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; }
+  .tools { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 0; }
+  textarea { width:100%; min-height:140px; margin-top:8px; padding:10px; font:12.5px/1.4 ui-monospace, monospace; color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:10px; }
+  .custom { display:grid; gap:6px; margin-top:12px; }
+  .custom .line { display:flex; gap:8px; }
+</style>
 </head>
 <body>
-  <h1>📊 Live Sheet Data</h1>
-  <p class="meta" id="meta">Cargando…</p>
-  <div class="table-wrap" id="data"><p>Cargando…</p></div>
+<main>
+  <h1>Prueba de embebido de herramientas</h1>
+  <p class="muted">Carga cada herramienta dentro de un marco, igual que lo haría una ventana flotante del portal, para ver cuáles se dejan mostrar adentro de otra página. Se prueba una por vez, así el mapa 3D no se carga junto con las demás.</p>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
-  <script>
-    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR1ATW8BgNvotDEnUOBCNz2GMERN7JmIgVWBvzJvri5ZeIZPC21tJhLQsl_CYFclxrVQCKJ7cLlxl/pub?gid=0&single=true&output=csv';
-    const REFRESH_MS = 60000;
+  <div class="origin" id="origin" role="note"></div>
 
-    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
+  <div class="layout">
+    <section class="box" aria-labelledby="t-list">
+      <h2 id="t-list">Herramientas</h2>
+      <ul class="list" id="list"></ul>
+      <div class="custom">
+        <label for="custom-url"><b>Otra dirección</b> <span class="muted">(por ejemplo, tu página de Spectrum)</span></label>
+        <div class="line">
+          <input type="url" id="custom-url" placeholder="https://..." autocomplete="off">
+          <button type="button" id="custom-add">Agregar</button>
+        </div>
+        <span class="muted" id="custom-msg" role="status"></span>
+      </div>
+    </section>
 
-    async function load() {
-      const dataEl = document.getElementById('data');
-      const metaEl = document.getElementById('meta');
+    <section class="box" aria-labelledby="t-stage">
+      <div class="stagehead">
+        <h2 id="t-stage">Vista de prueba</h2>
+        <button type="button" id="prev">‹ Anterior</button>
+        <button type="button" id="next">Siguiente ›</button>
+        <button type="button" id="reload">Recargar</button>
+        <button type="button" id="newtab">Abrir en pestaña ↗</button>
+      </div>
+      <div class="frame" id="frame"><div class="empty" id="empty">Elegí una herramienta de la lista y tocá “Probar”.</div></div>
+      <p class="state" id="state" role="status" aria-live="polite"></p>
+      <div class="verdict" id="verdict" role="group" aria-label="Resultado de la herramienta elegida">
+        <button type="button" data-v="ok" aria-pressed="false">✓ Se ve y funciona</button>
+        <button type="button" data-v="warn" aria-pressed="false">½ Se ve, pero con fallas</button>
+        <button type="button" data-v="bad" aria-pressed="false">✗ Blanco, “se negó a conectar” o error</button>
+      </div>
+      <p class="muted" style="margin-top:8px">Cuando una página prohíbe ser embebida, el navegador muestra el marco vacío o un mensaje del tipo “se negó a conectarse” o “refused to connect”. El navegador no le avisa a esta página cuál fue el caso, por eso el veredicto lo marcás vos con lo que ves.</p>
+    </section>
+  </div>
 
-      try {
-        const res = await fetch(CSV_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
+  <section class="box" style="margin-top:14px" aria-labelledby="t-res">
+    <h2 id="t-res">Resultados</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Herramienta</th><th>Carga</th><th>Tu veredicto</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table></div>
+    <div class="tools">
+      <button type="button" class="primary" id="copy">Copiar resultados</button>
+      <button type="button" id="reset">Borrar veredictos</button>
+      <span class="muted" id="copy-msg" role="status"></span>
+    </div>
+    <textarea id="out" readonly aria-label="Resultados en texto para copiar y pegar"></textarea>
+  </section>
 
-        if (text.trimStart().startsWith('<')) {
-          throw new Error('Se recibió HTML en vez de CSV. Revisá que la sheet esté publicada como CSV.');
-        }
+  <details>
+    <summary>Cómo leer el resultado</summary>
+    <p class="muted">Si una herramienta no se ve, no es un fallo de tu portal: el sitio le pide al navegador que no se muestre dentro de otras páginas (con X-Frame-Options o con la directiva frame-ancestors). Para esas, el portal debería abrir una pestaña nueva en vez de la ventana flotante.</p>
+    <p class="muted">Probá desde la dirección real de tu portal (por ejemplo, subiendo este archivo junto a los demás y abriéndolo desde ahí). Algunos sitios permiten embeberse solo desde direcciones concretas, y abierto como archivo local el resultado puede ser distinto. Cuando termines, borrá este archivo del repositorio.</p>
+    <p class="muted">Aunque una herramienta se vea, puede fallar adentro del marco: por ejemplo, un inicio de sesión que abre un popup o un mapa 3D que pide pantalla completa. Por eso existe el veredicto “con fallas”.</p>
+  </details>
+</main>
 
-        const results = Papa.parse(text, { header: true, skipEmptyLines: true });
-        const data = results.data;
-        const fields = results.meta.fields;   // <-- acá estaba el bug
+<script>
+(() => {
+  'use strict';
+  // Para probar otra herramienta fija, agregala acá: [nombre, descripción, dirección]
+  const BASE = [
+    ['UEX Corp', 'Precios, rutas de comercio y refinerías', 'https://uexcorp.space/'],
+    ['SC Trade Tools', 'Rutas de comercio y buscador de ítems', 'https://sc-trade.tools/'],
+    ['SPViewer', 'Rendimiento y comparación de naves', 'https://www.spviewer.eu/'],
+    ['Erkul', 'Calculadora de DPS y loadouts', 'https://erkul.games/'],
+    ['FleetYards', 'Base de datos de naves y flotas', 'https://fleetyards.net/'],
+    ['ARK Starmap (oficial)', 'Mapa 3D oficial de RSI', 'https://robertsspaceindustries.com/en/starmap'],
+    ['Star Citizen Wiki', 'Wiki de la comunidad', 'https://starcitizen.tools/'],
+    ['starmap.space', 'Mapa comunitario de ubicaciones', 'https://starmap.space/'],
+  ];
+  const KEY = 'azkz_embed_test_v1';
+  const LOAD_WAIT = 12000; // ms sin evento de carga = sin respuesta
+  const $ = id => document.getElementById(id);
+  const make = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
 
-        if (!fields || !fields.length || !data.length) {
-          dataEl.innerHTML = '<p class="error">No se recibieron datos.</p>';
-          metaEl.textContent = 'Error';
-          return;
-        }
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* sin almacenamiento: dura hasta recargar */ } };
 
-        let html = '<table><thead><tr>';
-        fields.forEach(f => { html += '<th>' + esc(f) + '</th>'; });
-        html += '</tr></thead><tbody>';
-        data.forEach(row => {
-          html += '<tr>';
-          fields.forEach(f => { html += '<td>' + esc(row[f]) + '</td>'; });
-          html += '</tr>';
-        });
-        html += '</tbody></table>';
+  const tools = BASE.map(([name, desc, url]) => ({ name, desc, url, custom: false }));
+  (saved.custom || []).forEach(c => { if (/^https:\/\/\S+$/i.test(c.url)) tools.push({ name: c.name, desc: 'Dirección agregada por vos', url: c.url, custom: true }); });
+  saved.verdicts = saved.verdicts || {};
 
-        dataEl.innerHTML = html;
-        metaEl.textContent = data.length + ' filas · actualizado ' + new Date().toLocaleTimeString();
-      } catch (e) {
-        // si ya hay una tabla mostrada, la dejamos y solo avisamos del error
-        if (!dataEl.querySelector('table')) {
-          dataEl.innerHTML = '<p class="error">' + esc(e.message) + '</p>';
-        }
-        metaEl.textContent = 'Error al actualizar: ' + e.message;
-      }
-    }
+  const run = {}; // url -> 'idle' | 'loading' | 'loaded' | 'slow'
+  let current = -1;
+  let timer = 0;
+  let token = 0;
 
+  // ----- origen -----
+  const origin = $('origin');
+  if (location.protocol === 'file:') {
+    origin.classList.add('warn');
+    origin.innerHTML = 'Abriste este archivo como <code>file://</code>. Para que la prueba valga, subilo a tu portal y abrilo desde ahí: algunos sitios permiten el embebido solo desde ciertas direcciones.';
+  } else {
+    origin.innerHTML = 'Probando desde <code></code>. Esta es la dirección que verían los sitios como la página que los embebe.';
+    origin.querySelector('code').textContent = location.origin;
+  }
+
+  // ----- lista -----
+  const labelFor = t => ({ idle: ['Sin probar', ''], loading: ['Cargando…', 'warn'], loaded: ['Cargó', ''], slow: ['Sin respuesta', 'warn'] }[run[t.url] || 'idle']);
+  const verdictLabel = { ok: ['✓ Se ve', 'ok'], warn: ['½ Con fallas', 'warn'], bad: ['✗ Bloqueada', 'bad'] };
+  function drawList() {
+    const list = $('list');
+    list.replaceChildren(...tools.map((t, i) => {
+      const li = make('li', 'row');
+      li.setAttribute('aria-current', String(i === current));
+      const name = make('b', '', t.name);
+      name.title = t.url;
+      const go = make('button', 'go', i === current ? 'Recargar' : 'Probar');
+      go.type = 'button';
+      go.onclick = () => (i === current ? load() : select(i));
+      const v = saved.verdicts[t.url];
+      const sub = make('small', '', t.desc);
+      li.append(name, go, sub);
+      if (v) { const chip = make('span', 'chip ' + verdictLabel[v][1], verdictLabel[v][0]); chip.style.gridColumn = '1'; li.append(chip); }
+      return li;
+    }));
+  }
+  function drawResults() {
+    const body = $('results');
+    body.replaceChildren(...tools.map(t => {
+      const tr = make('tr');
+      const [loadText, loadCls] = labelFor(t);
+      const v = saved.verdicts[t.url];
+      const c1 = make('td'); c1.append(make('b', '', t.name), document.createElement('br'), make('small', 'muted', t.url));
+      const c2 = make('td'); c2.append(make('span', 'chip ' + loadCls, loadText));
+      const c3 = make('td'); c3.append(make('span', 'chip ' + (v ? verdictLabel[v][1] : ''), v ? verdictLabel[v][0] : 'Pendiente'));
+      tr.append(c1, c2, c3);
+      return tr;
+    }));
+    const lines = tools.map(t => {
+      const v = saved.verdicts[t.url];
+      return `${t.name} (${t.url}): ${v ? verdictLabel[v][0].replace(/^\S+ /, '') : 'sin probar'} | carga: ${labelFor(t)[0].toLowerCase()}`;
+    });
+    $('out').value = `Prueba de embebido desde ${location.origin}\n` + lines.join('\n');
+  }
+  function drawVerdict() {
+    const t = tools[current];
+    document.querySelectorAll('#verdict button').forEach(b => {
+      b.disabled = !t;
+      b.setAttribute('aria-pressed', String(!!t && saved.verdicts[t.url] === b.dataset.v));
+    });
+    $('prev').disabled = current <= 0;
+    $('next').disabled = current < 0 || current >= tools.length - 1;
+    $('reload').disabled = current < 0;
+    $('newtab').disabled = current < 0;
+  }
+  const drawAll = () => { drawList(); drawResults(); drawVerdict(); };
+
+  // ----- marco -----
+  function load() {
+    const t = tools[current];
+    if (!t) return;
+    clearTimeout(timer);
+    const mine = ++token;
+    const frame = $('frame');
+    frame.replaceChildren();
+    const f = document.createElement('iframe');
+    f.title = t.name;
+    f.setAttribute('allow', 'fullscreen; clipboard-write');
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox');
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.onload = () => {
+      if (mine !== token) return;
+      clearTimeout(timer);
+      run[t.url] = 'loaded';
+      $('state').textContent = `${t.name}: el navegador terminó de cargar el marco. Mirá si se ve el sitio o si quedó en blanco, y marcá el veredicto.`;
+      drawResults(); drawList();
+    };
+    run[t.url] = 'loading';
+    $('state').textContent = `Cargando ${t.name}…`;
+    // La dirección se pone ANTES de insertar el marco: si no, el navegador avisa la carga de la página en blanco inicial.
+    f.src = t.url;
+    frame.append(f);
+    timer = setTimeout(() => {
+      if (mine !== token || run[t.url] !== 'loading') return;
+      run[t.url] = 'slow';
+      $('state').textContent = `${t.name}: no respondió en ${LOAD_WAIT / 1000} segundos. Puede estar lento, caído o bloqueando el marco.`;
+      drawResults(); drawList();
+    }, LOAD_WAIT);
+    drawResults(); drawList();
+  }
+  function select(i) {
+    current = i;
+    drawAll();
     load();
-    setInterval(load, REFRESH_MS);
-  </script>
+    const row = $('list').children[i];
+    if (row) row.scrollIntoView({ block: 'nearest' });
+  }
+
+  $('prev').onclick = () => { if (current > 0) select(current - 1); };
+  $('next').onclick = () => { if (current >= 0 && current < tools.length - 1) select(current + 1); };
+  $('reload').onclick = () => load();
+  $('newtab').onclick = () => { const t = tools[current]; if (t) window.open(t.url, '_blank', 'noopener,noreferrer'); };
+  document.querySelectorAll('#verdict button').forEach(b => {
+    b.onclick = () => {
+      const t = tools[current];
+      if (!t) return;
+      if (saved.verdicts[t.url] === b.dataset.v) delete saved.verdicts[t.url]; else saved.verdicts[t.url] = b.dataset.v;
+      persist();
+      drawAll();
+      if (saved.verdicts[t.url] && current < tools.length - 1) $('state').textContent = `${t.name} marcada. Usá “Siguiente ›” para seguir.`;
+    };
+  });
+
+  // ----- dirección propia -----
+  $('custom-add').onclick = () => {
+    const msg = $('custom-msg');
+    const raw = $('custom-url').value.trim();
+    let u;
+    try { u = new URL(raw); } catch (e) { msg.textContent = 'Eso no parece una dirección. Tiene que empezar con https://'; return; }
+    if (u.protocol !== 'https:') { msg.textContent = 'Solo se aceptan direcciones https://'; return; }
+    if (tools.some(t => t.url === u.href)) { msg.textContent = 'Esa dirección ya está en la lista.'; return; }
+    const name = u.hostname.replace(/^www\./, '') + (u.pathname.length > 1 ? u.pathname.replace(/\/$/, '') : '');
+    tools.push({ name: name.slice(0, 48), desc: 'Dirección agregada por vos', url: u.href, custom: true });
+    saved.custom = (saved.custom || []).concat([{ name: name.slice(0, 48), url: u.href }]);
+    persist();
+    $('custom-url').value = '';
+    msg.textContent = 'Agregada. Tocá “Probar”.';
+    drawAll();
+  };
+  $('custom-url').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('custom-add').click(); } });
+
+  // ----- resultados -----
+  $('copy').onclick = async () => {
+    const text = $('out').value;
+    try { await navigator.clipboard.writeText(text); $('copy-msg').textContent = 'Copiado. Pegalo en el chat.'; }
+    catch (e) { $('out').select(); try { document.execCommand('copy'); $('copy-msg').textContent = 'Copiado. Pegalo en el chat.'; } catch (e2) { $('copy-msg').textContent = 'Seleccioná el texto y copialo.'; } }
+  };
+  $('reset').onclick = () => { saved.verdicts = {}; persist(); drawAll(); $('copy-msg').textContent = 'Veredictos borrados.'; };
+
+  drawAll();
+})();
+</script>
 </body>
 </html>
